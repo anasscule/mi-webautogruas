@@ -38,15 +38,14 @@ const phones = [
 function CountdownUnit({ value, label }: { value: number; label: string }) {
   const formatted = String(value).padStart(2, '0');
   return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center rounded-2xl bg-gradient-to-b from-[#b64ed4]/20 to-[#b64ed4]/5 border border-[#b64ed4]/40 shadow-lg shadow-[#b64ed4]/10">
-        <span className="font-display font-extrabold text-3xl sm:text-4xl text-white tabular-nums leading-none tracking-tight">
+    <div className="flex flex-col items-center gap-1.5 sm:gap-2">
+      <div className="relative w-14 h-14 sm:w-24 sm:h-24 flex items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#b64ed4]/20 to-[#b64ed4]/5 border border-[#b64ed4]/40 shadow-lg shadow-[#b64ed4]/10">
+        <span className="font-display font-extrabold text-xl sm:text-4xl text-white tabular-nums leading-none tracking-tight">
           {formatted}
         </span>
-        {/* subtle inner glow */}
-        <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
+        <div className="absolute inset-0 rounded-xl sm:rounded-2xl ring-1 ring-inset ring-white/10" />
       </div>
-      <span className="text-[10px] sm:text-xs uppercase tracking-widest text-[#b64ed4] font-bold">
+      <span className="text-[9px] sm:text-xs uppercase tracking-widest text-[#b64ed4] font-bold">
         {label}
       </span>
     </div>
@@ -162,7 +161,7 @@ export default function News() {
 
         {/* Countdown */}
         <div className="mt-10 reveal">
-          <div className="relative rounded-3xl overflow-hidden border border-[#b64ed4]/30 bg-gradient-to-br from-ink-900 via-[#b64ed4]/5 to-ink-900 p-8 sm:p-12 text-center">
+          <div className="relative rounded-3xl overflow-hidden border border-[#b64ed4]/30 bg-gradient-to-br from-ink-900 via-[#b64ed4]/5 to-ink-900 p-5 sm:p-12 text-center">
             {/* top glow */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-1 rounded-full bg-gradient-to-r from-transparent via-[#b64ed4] to-transparent" />
 
@@ -176,13 +175,13 @@ export default function News() {
               El sorteo se celebra el <strong className="text-white">31 de octubre de 2026</strong>
             </p>
 
-            <div className="flex items-center justify-center gap-3 sm:gap-6">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-6 sm:flex sm:items-center sm:justify-center">
               <CountdownUnit value={days} label="Días" />
-              <span className="text-[#b64ed4] font-extrabold text-3xl sm:text-4xl mb-6 select-none">:</span>
+              <span className="hidden sm:block text-[#b64ed4] font-extrabold text-3xl sm:text-4xl mb-6 select-none">:</span>
               <CountdownUnit value={hours} label="Horas" />
-              <span className="text-[#b64ed4] font-extrabold text-3xl sm:text-4xl mb-6 select-none">:</span>
+              <span className="hidden sm:block text-[#b64ed4] font-extrabold text-3xl sm:text-4xl mb-6 select-none">:</span>
               <CountdownUnit value={minutes} label="Minutos" />
-              <span className="text-[#b64ed4] font-extrabold text-3xl sm:text-4xl mb-6 select-none">:</span>
+              <span className="hidden sm:block text-[#b64ed4] font-extrabold text-3xl sm:text-4xl mb-6 select-none">:</span>
               <CountdownUnit value={seconds} label="Segundos" />
             </div>
 

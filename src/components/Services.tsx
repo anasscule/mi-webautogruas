@@ -13,8 +13,10 @@ import {
   Phone,
   Info,
   ChevronDown,
+  Search,
 } from 'lucide-react';
 import { useReveal } from '../hooks';
+import PartsForm from './PartsForm';
 
 const mainServices = [
   {
@@ -67,6 +69,7 @@ const parts = [
 export default function Services() {
   const ref = useReveal<HTMLDivElement>();
   const [callOpen, setCallOpen] = useState(false);
+  const [showPartsForm, setShowPartsForm] = useState(false);
 
   return (
     <section id="servicios" className="relative bg-ink-900 py-24 sm:py-32">
@@ -233,8 +236,7 @@ export default function Services() {
               <p className="text-ink-300 text-sm leading-relaxed mb-5 max-w-2xl">
                 ¿Necesitas piezas? Tenemos lo que necesitas. Amplio stock de repuestos
                 para todas las marcas, con la garantía de un centro autorizado.
-                Puedes pedir online con envío rápido y seguro o recoger en nuestras
-                instalaciones.
+                Recogida en nuestras instalaciones o envío rápido y seguro.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {parts.map((p) => (
@@ -255,7 +257,20 @@ export default function Services() {
                   <Phone className="w-4 h-4" strokeWidth={2.5} />
                   Consultar recambios por teléfono · +34 677 474 490
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setShowPartsForm((v) => !v)}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-500 hover:bg-primary-400 text-white text-sm font-semibold transition-colors"
+                >
+                  <Search className="w-4 h-4" strokeWidth={2.5} />
+                  {showPartsForm ? 'Ocultar formulario' : 'Consultar pieza'}
+                </button>
               </div>
+              {showPartsForm && (
+                <div className="mt-5 animate-fade-up">
+                  <PartsForm />
+                </div>
+              )}
             </div>
           </div>
         </div>
