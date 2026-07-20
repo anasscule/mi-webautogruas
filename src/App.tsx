@@ -3,6 +3,7 @@ import DesguaceHero from './components/DesguaceHero';
 import Hero from './components/Hero';
 import Services from './components/Services';
 import UsedCars from './components/UsedCars';
+import News from './components/News';
 import Credentials from './components/Credentials';
 import HoursLocation from './components/HoursLocation';
 import Contact from './components/Contact';
@@ -18,6 +19,7 @@ function App() {
         <Hero />
         <Services />
         <UsedCars />
+        <News />
         <Credentials />
         <HoursLocation />
         <Contact />
