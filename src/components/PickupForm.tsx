@@ -12,7 +12,12 @@ type FormState = {
   cp: string;
   municipio: string;
   provincia: string;
+  direccionEntrega: string;
+  cpEntrega: string;
+  municipioEntrega: string;
+  provinciaEntrega: string;
   marcaModelo: string;
+  matricula: string;
   color: string;
   llaves: string;
   documentacion: string;
@@ -29,7 +34,12 @@ const initial: FormState = {
   cp: '',
   municipio: '',
   provincia: '',
+  direccionEntrega: '',
+  cpEntrega: '',
+  municipioEntrega: '',
+  provinciaEntrega: '',
   marcaModelo: '',
+  matricula: '',
   color: '',
   llaves: '',
   documentacion: '',
@@ -84,8 +94,16 @@ export default function PickupForm() {
       (data.cp ? `Código postal: ${data.cp}\n` : '') +
       (data.municipio ? `Municipio: ${data.municipio}\n` : '') +
       (data.provincia ? `Provincia: ${data.provincia}\n` : '') +
+      (data.direccionEntrega || data.cpEntrega || data.municipioEntrega || data.provinciaEntrega
+        ? '\n🏁 *Lugar de entrega (porte)*\n' +
+          (data.direccionEntrega ? `Dirección: ${data.direccionEntrega}\n` : '') +
+          (data.cpEntrega ? `Código postal: ${data.cpEntrega}\n` : '') +
+          (data.municipioEntrega ? `Municipio: ${data.municipioEntrega}\n` : '') +
+          (data.provinciaEntrega ? `Provincia: ${data.provinciaEntrega}\n` : '')
+        : '') +
       '\n🚗 *Datos del vehículo*\n' +
       `Marca y modelo: ${data.marcaModelo}\n` +
+      (data.matricula ? `Matrícula: ${data.matricula}\n` : '') +
       `Color: ${data.color}\n` +
       '\nℹ️ *Estado del vehículo*\n' +
       `¿Tiene llaves?: ${data.llaves}\n` +
@@ -182,6 +200,27 @@ export default function PickupForm() {
         </div>
       </div>
 
+      {/* Lugar de entrega (porte) */}
+      <div className={sectionTitleClass}>🏁 Lugar de entrega (en caso de porte de un punto a otro)</div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="sm:col-span-2">
+          <label className={labelClass}>Dirección o ubicación de entrega</label>
+          <input className={inputClass} value={data.direccionEntrega} onChange={(e) => update('direccionEntrega', e.target.value)} placeholder="Opcional" />
+        </div>
+        <div>
+          <label className={labelClass}>Código postal</label>
+          <input className={inputClass} value={data.cpEntrega} onChange={(e) => update('cpEntrega', e.target.value)} />
+        </div>
+        <div>
+          <label className={labelClass}>Municipio</label>
+          <input className={inputClass} value={data.municipioEntrega} onChange={(e) => update('municipioEntrega', e.target.value)} />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelClass}>Provincia</label>
+          <input className={inputClass} value={data.provinciaEntrega} onChange={(e) => update('provinciaEntrega', e.target.value)} />
+        </div>
+      </div>
+
       {/* Vehículo */}
       <div className={sectionTitleClass}>🚗 Datos del vehículo</div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -192,6 +231,10 @@ export default function PickupForm() {
         <div>
           <label className={labelClass}>Color <span className={requiredClass}>*</span></label>
           <input className={inputClass} value={data.color} onChange={(e) => update('color', e.target.value)} required />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelClass}>Matrícula (opcional)</label>
+          <input className={inputClass} value={data.matricula} onChange={(e) => update('matricula', e.target.value)} placeholder="Ejemplo: 1234 ABC" />
         </div>
       </div>
 
