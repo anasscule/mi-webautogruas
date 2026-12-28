@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/recambios",
+      "destination": "/recambios.html"
+    }
+  ]
+}
