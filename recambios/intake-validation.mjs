@@ -39,10 +39,10 @@ export function validateIntake(input,now=new Date()){
  const value=(k,max,min=1)=>{const s=normalized(r[k]);if(s.length<min||s.length>max)errors[k]='Introduce un dato válido.';return s};
  const kind=Object.hasOwn(intakeKinds,r.kind)?r.kind:'';
  if(!kind)errors.kind='Selecciona el recambio.';
- const brand=value('brand',45,2),model=value('model',65,1);
+ const brand=value('brand',45,0),model=value('model',65,0); // Optional descriptive data; never invent vehicle identity.
  const plate=normalizePlate(r.plate);if(!validPlate(r.plate)||normalized(r.plate).length>24)errors.plate='Introduce una matrícula válida o deja el campo vacío.';
  const registrationEstimate=estimatePlateYear(plate);
- const year=normalized(r.year);if(!/^\d{4}$/.test(year)||Number(year)<1900||Number(year)>now.getFullYear()+1)errors.year='Introduce el año de primera matriculación.';
+ const year=normalized(r.year);if(year&&(!/^\d{4}$/.test(year)||Number(year)<1900||Number(year)>now.getFullYear()+1))errors.year='Introduce el año de primera matriculación.';
  const yearSource=r.yearSource==='plate_estimate'?'plate_estimate':'manual';
  if(yearSource==='plate_estimate'&&(!registrationEstimate||registrationEstimate.from!==registrationEstimate.to||String(registrationEstimate.from)!==year))errors.year='La matrícula ha cambiado o el año no es inequívoco. Confirma el año manualmente.';
  const vehicleVariant=normalized(r.vehicleVariant);if(vehicleVariant.length>100)errors.vehicleVariant='Máximo 100 caracteres.';
@@ -57,7 +57,7 @@ export function validateIntake(input,now=new Date()){
  if(kind==='motor'){
   if(!validRef(code))errors.code='Introduce el código exacto de motor (campo P.5 o etiqueta del motor).';
   const power=normalized(r.kw).replace(',','.');if(!/^\d{1,4}(?:\.\d{1,2})?$/.test(power)||Number(power)<=0||Number(power)>2000){errors.kw='Introduce los kW exactos de la ficha (campo P.2).'}else kw=String(Number(power));
-  if(!Object.hasOwn(fuels,r.fuel))errors.fuel='Selecciona el combustible.';else configuration=fuels[r.fuel];
+  if(r.fuel&& !Object.hasOwn(fuels,r.fuel))errors.fuel='Selecciona un combustible válido.';else if(Object.hasOwn(fuels,r.fuel))configuration=fuels[r.fuel];
   if(oem&&!validRef(oem))errors.oem='La referencia OEM no es válida.';
  }else if(kind==='caja'){
   if(!code&&!oem)errors.code='Introduce el código de caja o su referencia OEM exacta.';
@@ -68,11 +68,11 @@ export function validateIntake(input,now=new Date()){
   configuration=Object.hasOwn(boxes,r.gearType)?boxes[r.gearType]+(r.gearType==='cvt'?'':' · '+gears+' marchas'):'';
  }else if(kind==='otro'){
   part=value('part',100,3);position=normalized(r.position);if(position.length>70)errors.position='Introduce una posición más corta.';
-  if(!validRef(oem))errors.oem='Introduce una referencia OEM exacta de la pieza.';
+  if(oem&&!validRef(oem))errors.oem='La referencia OEM no es válida.';
   configuration=position;
  }
  const notes=normalized(r.notes);if(notes.length>500)errors.notes='Máximo 500 caracteres.';
- const data={kind,brand,model,vehicle:(brand+' '+model).slice(0,120),year,...(plate?{plate,registrationEstimate,yearSource}:{}),...(vehicleVariant?{vehicleVariant}:{}),...(displacementCc?{displacementCc}:{}),vin,customer,phone,code:kind==='otro'?'':code,kw,oem,configuration,part,position,notes,stage:kind==='otro'?'Pendiente identificación':'Buscando',mode:'supervised',next_contact:'',powerHint:''};
+ const data={kind,brand,model,vehicle:[brand,model].filter(Boolean).join(' ').slice(0,120)||'Vehículo pendiente de identificar',year,...(plate?{plate,registrationEstimate,yearSource}:{}),...(vehicleVariant?{vehicleVariant}:{}),...(displacementCc?{displacementCc}:{}),vin,customer,phone,code:kind==='otro'?'':code,kw,oem,configuration,part,position,notes,stage:kind==='otro'?'Pendiente identificación':'Buscando',mode:'supervised',next_contact:'',powerHint:''};
  return {ok:Object.keys(errors).length===0,errors,data};
 }
 export function intakeSearchKey(data){return JSON.stringify([data?.kind,data?.code,data?.kw,data?.oem,data?.vehicle])}
