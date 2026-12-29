@@ -14,8 +14,11 @@ import {
   Info,
   ChevronDown,
   Search,
+  Cog,
+  ArrowRight,
 } from 'lucide-react';
 import { useReveal } from '../hooks';
+import PartsForm from './PartsForm';
 
 const mainServices = [
   {
@@ -68,6 +71,7 @@ const parts = [
 export default function Services() {
   const ref = useReveal<HTMLDivElement>();
   const [callOpen, setCallOpen] = useState(false);
+  const [showPartsForm, setShowPartsForm] = useState(false);
 
   return (
     <section id="servicios" className="relative bg-ink-900 py-24 sm:py-32">
@@ -255,14 +259,50 @@ export default function Services() {
                   <Phone className="w-4 h-4" strokeWidth={2.5} />
                   Consultar recambios por teléfono · +34 677 474 490
                 </a>
-                <a href="/recambios"
+                <button
+                  type="button"
+                  onClick={() => setShowPartsForm((v) => !v)}
+                  aria-expanded={showPartsForm}
+                  aria-controls="consulta-pieza-formulario"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-500 hover:bg-primary-400 text-white text-sm font-semibold transition-colors"
                 >
                   <Search className="w-4 h-4" strokeWidth={2.5} />
-                  Solicitar recambio online
-                </a>
+                  {showPartsForm ? 'Ocultar formulario' : 'Consultar pieza'}
+                </button>
+              </div>
+              {showPartsForm && (
+                <div id="consulta-pieza-formulario" className="mt-5 animate-fade-up">
+                  <PartsForm />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Specialized engine / gearbox intake, separate from general parts inquiries */}
+        <div id="motores-cajas" className="mt-6 rounded-2xl bg-ink-800/60 border border-primary-500/30 p-5 sm:p-7 reveal scroll-mt-28">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div className="flex items-start gap-4">
+              <span className="grid place-items-center w-12 h-12 shrink-0 rounded-xl bg-primary-500/15 text-primary-400 border border-primary-500/20">
+                <Cog className="w-6 h-6" strokeWidth={2.2} />
+              </span>
+              <div>
+                <h3 className="font-display font-bold text-white text-lg sm:text-xl">
+                  Motores y cajas de cambios
+                </h3>
+                <p className="mt-1 text-ink-300 text-sm leading-relaxed">
+                  Solicita una búsqueda especializada con los datos técnicos de tu vehículo.
+                </p>
               </div>
             </div>
+            <a
+              href="/recambios"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-500 hover:bg-primary-400 text-white text-sm font-semibold transition-colors shrink-0"
+            >
+              <Search className="w-4 h-4" strokeWidth={2.5} />
+              Buscar motor o caja
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
